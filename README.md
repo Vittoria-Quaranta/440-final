@@ -1,57 +1,37 @@
-# WAV Audio Parser
+# NAME
 
-## Overview
-This Python script reads a `.wav` audio file and converts its waveform into an array of numerical points representing time and amplitude.
+vc3_codec - Encoder and decoder for VC3 audio files.
 
-## Features
-- Opens a file picker to select a `.wav` file.
-- Reads audio data and extracts individual samples.
-- Supports mono and stereo audio (stereo is averaged into mono).
-- Allows downsampling to reduce the number of data points.
-- Plots the resulting waveform using Matplotlib.
+# SYNOPSIS
 
-## Output Format
-The parser returns a NumPy array containing two columns:
+    uv run encode INPUT.WAV OUTPUT.VC3 [lossless | lossy [HOP_LENGTH] [QUANT_STEP]]
+    uv run decode INPUT.VC3 OUTPUT.WAV
 
-- **Column 1:** Time in seconds.
-- **Column 2:** Audio amplitude (not normalized).
+# DESCRIPTION
 
-Each row represents one point in the audio waveform.
+Codec for the VC3 audio file format, created as a final project for CSCE 440: Numerical
+Analysis.  The VC3 format is really two different file formats:
 
-Example:
-```python
-[
-    [0.00000, 0.12],
-    [0.00023, 0.18],
-    [0.00045, 0.25]
-]
-```
+1.  A lossless format, which uses the five-point endpoint derivative forumla as a predictor
+    for the next point in the waveform.
+2.  A lossy format, which uses the Modified Discrete Cosine Transform (MDCT) and quantization
+    to simplify the waveform.
 
-## Requirements
-Install the required libraries:
+Each VC3 file starts with a header:
 
-```bash
-pip install numpy matplotlib
-```
+    +--VC3 File Header-----+---+---+---+---+-----+-------+-----+------+----+----+----+----+
+    | 0 | 1 | 2 | 3 | 4    | 5 | 6 | 7 | 8 | 9   | 10    | 11  | 12   | 13 | 14 | 15 | 16 |
+    +---+---+---+---+------+---+---+---+---+-----+-------+-----+------+----+----+----+----+
+    | Magic Number  | Ver. | Samp. Rate    | Samp. Width | # Channels | # Frames          |
+    +---------------+------+---------------+-------------+------------+-------------------+
 
-The `wave` and `tkinter` modules are included with standard Python installations.
+The header is followed by a different body depending on the version:
 
-## How to Run
-1. Open the project in VS Code.
-2. Run the Python script.
-3. Select a `.wav` file when the file picker appears.
-4. The script parses the audio and generates an array of points.
-5. A Matplotlib window displays the audio waveform.
+-   **Version 1 (Lossless):** 5 4-byte integers per audio channel (the seeds
+    used to recover the waveforms), and then the encoded residuals.
 
-## Downsampling
-The `downsample` parameter controls how many audio samples are skipped.
-
-For example:
-```python
-points = wav_to_points(file_path, downsample=10)
-```
-
-This keeps every tenth sample, reducing the array size by approximately 90%.
-
-## Test File
-`sample_test_tone.wav` is provided for testing. It contains a 3-second audio signal with 440 Hz and 880 Hz sine waves.
+-   **Version 2 (Lossy):** 2 2-byte integers (the hop length and the
+    quantization step used to transform and quantize the waveforms), and then
+    the transformed/quantized waveforms.  The hop length and quantization step
+    can be changed via the command line --- they both default to 512.  To
+    increase compression, decrease the former and increase the later.
