@@ -14,6 +14,9 @@ def write_wav(destination: str, header: AudioHeader, audios: Int64Array):
     "Writes a WAV file."
     # interleave multiple channels
     audios = audios.ravel()
+    # clip integers to safe values for the given sample width
+    limit = 1 << (8 * header.samp_width - 1)
+    audios = np.clip(audios, -limit, limit - 1)
     match header.samp_width:
         case 1: data = (audios + 128).astype(np.uint8)
         case 2: data = audios.astype(LITTLE_ENDIAN_2_BYTE_INT)

@@ -89,12 +89,11 @@ def smart_decode(
             hop_length, quant_step = struct.unpack("<HH", packed[:prefix_length])
             packed = packed[prefix_length:]
             quantized_2d = decompress(packed, LITTLE_ENDIAN_4_BYTE_INT).reshape(
-                -1, header.n_channels
+                header.n_channels, -1, hop_length
             )
             channels = np.empty((header.n_frames, header.n_channels), dtype=np.int64)
             for i in range(header.n_channels):
-                quantized = quantized_2d[:, i].reshape(-1, hop_length)
-                transformed = dequantize(quantized, quant_step)
+                transformed = dequantize(quantized_2d[i], quant_step)
                 channels[:, i] = imdct(transformed, header.n_frames)
         case _:
             print(f"Unimplemented VC3 version: {header.version}")
