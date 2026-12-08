@@ -1,7 +1,6 @@
 import wave
 
 import numpy as np
-from numpy.typing import NDArray
 
 from vc3_codec.header import AudioHeader, Vc3Version
 from vc3_codec.types_and_constants import (

@@ -4,7 +4,7 @@ import sys
 import numpy as np
 
 from vc3_codec.compression import compress, decompress
-from vc3_codec.header import Vc3Version
+from vc3_codec.header import AudioHeader, Vc3Version
 from vc3_codec.numerical_analysis import decode_residuals, encode_residuals
 from vc3_codec.types_and_constants import (
     LITTLE_ENDIAN_4_BYTE_INT,
@@ -12,7 +12,7 @@ from vc3_codec.types_and_constants import (
     Int64Array,
 )
 from vc3_codec.vc3 import read_vc3, write_vc3
-from vc3_codec.wav import AudioHeader, read_wav, write_wav
+from vc3_codec.wav import read_wav, write_wav
 from vc3_codec.mdct import mdct, imdct
 from vc3_codec.quantize import quantize, dequantize
 

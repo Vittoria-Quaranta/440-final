@@ -1,8 +1,4 @@
-import numpy as np
-from numpy.typing import NDArray
-
 from vc3_codec.header import VC3_HEADER_STRUCT, AudioHeader
-from vc3_codec.types_and_constants import LITTLE_ENDIAN_4_BYTE_INT
 
 
 def write_vc3(destination: str, header: AudioHeader, packed: bytes):
