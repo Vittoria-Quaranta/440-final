@@ -4,8 +4,8 @@ import struct
 
 class Vc3Version(enum.IntEnum):
     UNDEFINED = 0  # no version specified
-    LOSSLESS = 1   # lossless encoding
-    LOSSY = 2      # lossy encoding
+    LOSSLESS = 1  # lossless encoding
+    LOSSY = 2  # lossy encoding
 
 
 # define the VC3 file header

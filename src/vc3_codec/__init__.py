@@ -5,7 +5,9 @@ import numpy as np
 
 from vc3_codec.compression import compress, decompress
 from vc3_codec.header import AudioHeader, Vc3Version
+from vc3_codec.mdct import imdct, mdct
 from vc3_codec.numerical_analysis import decode_residuals, encode_residuals
+from vc3_codec.quantize import dequantize, quantize
 from vc3_codec.types_and_constants import (
     LITTLE_ENDIAN_4_BYTE_INT,
     LITTLE_ENDIAN_8_BYTE_INT,
@@ -13,8 +15,6 @@ from vc3_codec.types_and_constants import (
 )
 from vc3_codec.vc3 import read_vc3, write_vc3
 from vc3_codec.wav import read_wav, write_wav
-from vc3_codec.mdct import mdct, imdct
-from vc3_codec.quantize import quantize, dequantize
 
 
 def lossless_encode(
@@ -43,7 +43,7 @@ def lossy_encode(
     channels: Int64Array,
     hop_length: np.int16,
     quant_step: np.int16,
-) -> tuple[AudioHeader, bytearray]:
+) -> tuple[AudioHeader, bytes]:
     header.version = Vc3Version.LOSSY
     quantized_2d = []
     for i in range(header.n_channels):

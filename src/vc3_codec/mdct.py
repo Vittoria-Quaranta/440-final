@@ -1,5 +1,6 @@
 import numpy as np
 from scipy.fft import dct
+
 from vc3_codec.types_and_constants import Int64Array
 
 
@@ -28,7 +29,7 @@ def mdct(sequence: Int64Array, hop_length: np.int16):
     return dct(folded, type=4, axis=1) / 2
 
 
-def imdct(transformed, sequence_length: np.int16):
+def imdct(transformed, sequence_length: int):
     "The Inverse Modified Discrete Cosine Transform."
     transform_length, hop_length = transformed.shape
     # reverse the DCT-IV
