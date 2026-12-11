@@ -35,3 +35,7 @@ The header is followed by a different body depending on the version:
     the transformed/quantized waveforms.  The hop length and quantization step
     can be changed via the command line --- they both default to 512.  To
     increase compression, decrease the former and increase the later.
+
+# RECREATING PRESENTATION AND REPORT FIGURES
+
+TODO
