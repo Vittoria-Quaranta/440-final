@@ -11,11 +11,11 @@ install it to run project code.*
 
 ## DESCRIPTION
 
-Codec for the VC3 audio file format, created as a final project for CSCE 440: Numerical
-Analysis.  The VC3 format is really two different file formats:
+Codec for the VC3 audio file format, created as a final project for CSCE 440:
+Numerical Analysis. The VC3 format is really two different file formats:
 
-1. A lossless format, which uses the five-point endpoint derivative forumla as
-   a predictor for the next point in the waveform.
+1. A lossless format, which uses the five-point endpoint derivative forumla as a
+   predictor for the next point in the waveform.
 2. A lossy format, which uses the Modified Discrete Cosine Transform (MDCT) and
    quantization to simplify the waveform.
 
@@ -29,14 +29,14 @@ Each VC3 file starts with a header:
 
 The header is followed by a different body depending on the version:
 
-- **Version 1 (Lossless):** 5 4-byte integers per audio channel (the seeds
-  used to recover the waveforms), and then the encoded residuals.
+- **Version 1 (Lossless):** 5 4-byte integers per audio channel (the seeds used
+  to recover the waveforms), and then the encoded residuals.
 
-- **Version 2 (Lossy):** 2 2-byte integers (the hop length and the
-  quantization step used to transform and quantize the waveforms), and then
-  the transformed/quantized waveforms.  The hop length and quantization step
-  can be changed via the command line --- they both default to 512.  To
-  increase compression, decrease the former and increase the later.
+- **Version 2 (Lossy):** 2 2-byte integers (the hop length and the quantization
+  step used to transform and quantize the waveforms), and then the
+  transformed/quantized waveforms. The hop length and quantization step can be
+  changed via the command line --- they both default to 512. To increase
+  compression, decrease the former and increase the later.
 
 ## RECREATING PRESENTATION AND REPORT FIGURES
 
@@ -53,3 +53,8 @@ The header is followed by a different body depending on the version:
 
 - Run `uv run src/benchmarks/hop-vs-quant.py` to generate `hop-vs-quant.png` in
   `src/benchmarks/out/`
+
+### PRESENTATION ANIMATIONS
+
+- Run `uv run presentation_animation/render_frames.py` to generate the animation
+  frames in `presentation_animation/frames/`
