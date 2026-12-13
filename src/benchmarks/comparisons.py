@@ -168,7 +168,7 @@ def main() -> int:
         print("error: ffmpeg is required!")
         return 1
 
-    samples_dir = Path(__file__).resolve().parent.parent.parent / "sample-wavs"
+    samples_dir = Path(__file__).resolve().parent / "data"
     wav_files = sorted(samples_dir.glob("*.wav"))
 
     codecs = [
@@ -189,7 +189,7 @@ def main() -> int:
 
     shutil.rmtree(work_dir, ignore_errors=True)
 
-    results_path = Path(__file__).resolve().parent.parent.parent / "comparisons.csv"
+    results_path = Path(__file__).resolve().parent / "out" / "comparisons.csv"
     export_summary_csv(measurements, codecs, results_path)
 
     return 0

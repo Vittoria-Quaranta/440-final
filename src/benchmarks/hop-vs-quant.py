@@ -24,9 +24,7 @@ from vc3_codec.wav import read_wav
 HOP_LENGTHS = [16, 32, 64, 128, 256, 512, 1024]
 QUANT_STEPS = [128, 512, 1024, 2048, 4096]
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-
-SAMPLE_WAV = PROJECT_ROOT / "sample-wavs" / "sample-9s.wav"
+SAMPLE_WAV = Path(__file__).resolve().parent / "data" / "sample-9s.wav"
 
 
 def compression_ratio(
@@ -101,7 +99,8 @@ def main() -> int:
 
     work_dir.rmdir()
 
-    plot_heatmap(ratios, SAMPLE_WAV.name, PROJECT_ROOT / "hop-vs-quant.png")
+    results_path = Path(__file__).parent / "out" / "hop-vs-quant.png"
+    plot_heatmap(ratios, SAMPLE_WAV.name, results_path)
 
     return 0
 

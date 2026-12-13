@@ -1,0 +1,6 @@
+Codec,Average Encode (s),Average Decode (s),Average Ratio
+vc3-lossless,0.4378,0.8150,1.76
+vc3-lossy,0.2668,0.0513,6.87
+mp3,0.1328,0.0418,6.46
+wavpack,0.0628,0.0371,2.11
+flac,0.0589,0.0347,3.65
