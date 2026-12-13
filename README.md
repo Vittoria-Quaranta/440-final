@@ -2,9 +2,12 @@
 
 ## QUICK START
 
-  `uv run encode INPUT.WAV OUTPUT.VC3 [lossless | lossy [HOP_LENGTH] [QUANT_STEP]]`
+*NOTE: this project was developed using [uv](https://docs.astral.sh/uv/). Please
+install it to run project code.*
+
+`uv run encode INPUT.WAV OUTPUT.VC3 [lossless | lossy [HOP_LENGTH] [QUANT_STEP]]`
   
-  `uv run decode INPUT.VC3 OUTPUT.WAV`
+`uv run decode INPUT.VC3 OUTPUT.WAV`
 
 ## DESCRIPTION
 
